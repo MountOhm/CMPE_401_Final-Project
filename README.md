@@ -9,9 +9,12 @@ Disclose how origianlly had 80% chance of random blur and val/test was in the 10
 Then went to 99% blur and improved a lot - got to 49train, 47val and 48test acc.
 
 ## 🎯 Project Goals & Scope
-- **Objective:** Move beyond basic tabular models by implementing a production-grade machine learning workflow for real estate valuation.
-- **Key Challenges Addressed:** Handling high-dimensional data (80 columns), analyzing informative missingness rather than blindly dropping sparse features, and mitigating multicollinearity.
-- **Deliverables:** A fully reproducible Google Colab notebook workflow, an automated preprocessing pipeline (`ColumnTransformer`), and an interactive model testing sandbox.
+
+* **Baseline Visual Design Recognition (vs. OCR):** Train baseline and iterative neural networks to recognize visual plate characteristics—such as colors, layouts, graphics, and regional design motifs—rather than relying on character-level OCR to transcribe plate text.
+* **Real-World Degradation & Low-Information Stress Testing:** Simulate challenging, low-signal imaging conditions—including heavy blur, low resolution, camera motion/shake, and privacy-style censorship—to test how well models preserve state-level visual cues when fine details are lost.
+* **Comparison Against Existing Architectures:** Benchmark custom models against established vision architectures (such as ResNet, EfficientNet, and classification backbones like YOLO) to evaluate trade-offs in accuracy, parameter efficiency, and robustness on a niche, high-intra-class-variance plate dataset.
+
+> **Disclaimer:** This project is **not** about reading or decoding license plate numbers/characters. Its goal is strictly to identify **where a plate originates** (the issuing state/jurisdiction) based on visual design features.
 
 ## 📊 Project Architecture & Pipeline
 ```mermaid
