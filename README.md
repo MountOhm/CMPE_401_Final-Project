@@ -1,4 +1,16 @@
 # CMPE_401_Final-Project
+
+## Background & Inspiration
+
+I have always been fascinated by the sheer variety of license plate designs and how dramatically they change from one state or region to the next. Unlike standardized road signs, license plates act like miniature canvases—packing distinctive color gradients, typography, graphic emblems, and layout bands into a small rectangle.
+
+That fascination really clicked while playing **GeoGuessr**—a geography game that drops you into a random **Google Street View** location and challenges you to figure out where you are in the world using whatever visual clues you can spot around you. One of the most useful clues on the road is the license plates on nearby cars. The catch is that Google Street View automatically blurs out license plates for privacy, leaving behind only a smudged, low-detail patch of color. Yet if you know regional plate designs well enough, even a 2-to-4-color blur and its general layout (like a dark top banner over a warm sunset gradient, or a distinct horizontal stripe) is often enough to narrow down where that plate comes from.
+
+<img width="1376" height="768" alt="image" src="https://github.com/user-attachments/assets/6aff8b86-ec02-4aca-bea0-5c965a6d6aa6" />
+
+
+That exact "human pattern-recognition under heavy blur" problem inspired this project: can a computer vision model learn to recognize a plate's origin the same way—by picking up on macro color palettes, regional layouts, and design structures even when text details are completely wiped out?
+
 add custom image
 add custom banner
 name the project to something like Plate detector etc...
