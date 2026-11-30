@@ -99,4 +99,20 @@ flowchart TD
 - **Denis Rotaru**: End-to-end Python pipeline development, data cleaning, feature engineering, and model training architecture.
 
 ## 📝 Summary of Results and Reflection
-- **Denis Rotaru**: End-to-end Python pipeline development, data cleaning, feature engineering, and model training architecture.
+
+🏆 Project Scoreboard
+Experiment Stream	Model Designation	Architecture Strategy	Target Dataset	Test / Val Accuracy	Performance Level
+Stream A: Clean Data	Model 1.0	Ultra-Simple Baseline CNN	Noise-Free Plates	63.00%	⚠️ Severe Overfitting
+Model 1.1	Standard Regularized CNN	Noise-Free Plates	71.80%	📈 Stable Improvement
+Model 1.2	Deeper Regularized CNN	Noise-Free Plates	76.00%	🚀 High Accuracy
+Model 1.3	Multi-Scale Parallel CNN	Noise-Free Plates	78.21%	👑 Best Clean Performer
+Stream B: Blurred Data	Model 2.0	Simple  5×5  Kernel CNN	Heavy Gaussian Blur	46.00%	⚠️ Weak Edge Learning
+Model 2.1	Upscaling + Baseline CNN	Heavy Gaussian Blur	48.00%	📈 Moderate Generalization
+Model 2.2	L2-Regularized Spatial CNN	Heavy Gaussian Blur	49.64%	🏆 Best Blurred Performer
+Model 3.4	ResNet50 Transfer (Frozen)	Heavy Gaussian Blur	18.21%	❌ Bottleneck Information Loss
+Model 3.5	EfficientNetB0 (Fine-Tuned)	Heavy Gaussian Blur	1.79%	❌ Optimization Failure
+Stream C: Bandit RL	Model 3.0	Vanilla REINFORCE Agent	Heavy Gaussian Blur	2.05%	❌ Sparse Reward Trap
+Model 3.1	High-Reward REINFORCE	Heavy Gaussian Blur	1.56%	❌ Random Action Saturation
+Model 3.2	High-Penalty REINFORCE	Heavy Gaussian Blur	1.95%	❌ Convergence Failure
+Model 3.3	Clean Baseline PG Agent	Noise-Free Plates	1.46%	❌ Representation Failure
+
