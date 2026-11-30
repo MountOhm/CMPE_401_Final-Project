@@ -14,7 +14,7 @@ Then went to 99% blur and improved a lot - got to 49train, 47val and 48test acc.
 * **Real-World Degradation & Low-Information Stress Testing:** Simulate challenging, low-signal imaging conditions—including heavy blur, low resolution, camera motion/shake, and privacy-style censorship—to test how well models preserve state-level visual cues when fine details are lost.
 * **Comparison Against Existing Architectures:** Benchmark custom models against established vision architectures (such as ResNet, EfficientNet, and classification backbones like YOLO) to evaluate trade-offs in accuracy, parameter efficiency, and robustness on a niche, high-intra-class-variance plate dataset.
 
-> **Disclaimer:** This project is **not** about reading or decoding license plate numbers/characters. Its goal is strictly to identify **where a plate originates** (the issuing state/jurisdiction) based on visual design features.
+> **Disclaimer:** This project is **not** about reading or decoding license plate numbers/characters. Its goal is strictly to identify **where a plate originates** (the issuing state/jurisdiction) based on visual design features. In many cases getting a clear enough image of a plate while passing by or far away is already hard enough, and we are often only left with a faint blur of the plate itself.
 
 ## 📊 Project Architecture & Pipeline
 ```mermaid
