@@ -13,7 +13,72 @@ Then went to 99% blur and improved a lot - got to 49train, 47val and 48test acc.
 - **Key Challenges Addressed:** Handling high-dimensional data (80 columns), analyzing informative missingness rather than blindly dropping sparse features, and mitigating multicollinearity.
 - **Deliverables:** A fully reproducible Google Colab notebook workflow, an automated preprocessing pipeline (`ColumnTransformer`), and an interactive model testing sandbox.
 
----
+## 📊 Project Architecture & Pipeline
+```mermaid
+flowchart TD
+    %% Global Styling
+    classDef data fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#000;
+    classDef clean fill:#E3F2FD,stroke:#1565C0,stroke-width:2px,color:#000;
+    classDef blur fill:#FFF3E0,stroke:#EF6C00,stroke-width:2px,color:#000;
+    classDef rl fill:#EDE7F6,stroke:#4527A0,stroke-width:2px,color:#000;
+    classDef summary fill:#ECEFF1,stroke:#37474F,stroke-width:2px,color:#000;
+
+    %% Part 0: Data Setup
+    subgraph P0 [Part 0: Data Setup & Preprocessing]
+        A[Raw Zip File: plates.zip] --> B[Unzip to Local Storage]
+        B --> C[train_generator <br/> Clean Images]
+        B --> D[test_generator <br/> Validation/Test Splits]
+    end
+    class P0,A,B,C,D data;
+
+    %% Training Streams
+    C --> Stream1[Stream A: Clean Baseline Models]
+    C --> PreprocessBlur[Apply Heavy Gaussian Blur <br/> Kernels 7, 11, 15] 
+    PreprocessBlur --> Stream2[Stream B: Blurred Robustness Models]
+    C --> Stream3[Stream C: Reinforcement Learning Bandits]
+    PreprocessBlur --> Stream3
+
+    %% Stream 1: Clean Models
+    subgraph S1 [Stream A: Clean Data CNNs]
+        Stream1 --> M10[Model 1.0 <br/> Simple Conv + Flatten]
+        M10 --> M11[Model 1.1 <br/> Regularized Baseline]
+        M11 --> M12[Model 1.2 <br/> Deep Dropout CNN]
+        M12 --> M13[Model 1.3 <br/> Multi-Scale Parallel CNN]
+    end
+    class S1,M10,M11,M12,M13 clean;
+
+    %% Stream 2: Blurred Models
+    subgraph S2 [Stream B: Blurred Data CNNs]
+        Stream2 --> M20[Model 2.0 <br/> Simple 5x5 Kernel CNN]
+        M20 --> M21[Model 2.1 <br/> Resizing & Upscaling CNN]
+        M21 --> M22[Model 2.2 <br/> L2-Regularized Spatial CNN]
+        M22 --> M34[Model 3.4 <br/> Frozen ResNet50 Transfer]
+        M34 --> M35[Model 3.5 <br/> Fine-Tuned EfficientNetB0]
+    end
+    class S2,M20,M21,M22,M34,M35 blur;
+
+    %% Stream 3: Reinforcement Learning Models
+    subgraph S3 [Stream C: Reinforcement Learning Contextual Bandits]
+        Stream3 --> M30[Model 3.0 <br/> Vanilla REINFORCE Policy Gradient]
+        M30 --> M31[Model 3.1 <br/> High-Reward REINFORCE PG]
+        M31 --> M32[Model 3.2 <br/> High-Penalty REINFORCE PG]
+        M32 --> M33[Model 3.3 <br/> Clean Baseline PG RL]
+    end
+    class S3,M30,M31,M32,M33 rl;
+
+    %% Convergence
+    M13 --> Eval[Model Performance Metrics & History Plots]
+    M22 --> Eval
+    M35 --> Eval
+    M33 --> Eval
+
+    subgraph Evaluation [Final Output & Analysis]
+        Eval --> Match[Validation/Test Loss & Accuracy Evaluation]
+        Match --> Report[Interactive License Plate State Predictor]
+    end
+    class Evaluation,Eval,Match,Report summary;
+```
+
 
 ## ▶️ Running Instructions
 - **Denis Rotaru**: End-to-end Python pipeline development, data cleaning, feature engineering, and model training architecture.
