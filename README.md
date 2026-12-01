@@ -117,3 +117,9 @@ flowchart TD
 | | **Model 3.2** | High-Penalty REINFORCE | Heavy Gaussian Blur | **1.95%** | ❌ Convergence Failure |
 | | **Model 3.3** | Clean Baseline PG Agent | Noise-Free Plates | **1.46%** | ❌ Representation Failure |
 
+## 📝 Future Improvements and Suggestions (Input from Roundtable sessions)
+
+- Adding more Canadian license plates since the current one is limited to only US license plates
+- Potentially trying to limit the dataset to only certain license plates in order to get better scores. 
+
+
