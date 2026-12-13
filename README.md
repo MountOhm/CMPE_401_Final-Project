@@ -117,9 +117,9 @@ flowchart TD
 | | **Model 3.2** | High-Penalty REINFORCE | Heavy Gaussian Blur | **1.95%** | ❌ Convergence Failure |
 | | **Model 3.3** | Clean Baseline PG Agent | Noise-Free Plates | **1.46%** | ❌ Representation Failure |
 
-## 📝 Future Improvements and Suggestions (Input from Roundtable sessions)
+## 📝 Future Improvements and Suggestions (Input from Roundtable Sessions)
 
-- Adding more Canadian license plates since the current one is limited to only US license plates
-- Potentially trying to limit the dataset to only certain license plates in order to get better scores. 
+* **Expanding to Canadian License Plates:** A common suggestion from peers was adding Canadian provincial and territorial plates. While assembling a Canadian dataset would likely be smaller in scope than covering all of the United States, there was no ready-to-use dataset available—and Canadian provinces still feature plenty of distinct plate designs. For this project, prioritizing timeline constraints, image quality, and sample volume made a pre-built dataset covering all 50 US states, Washington, D.C., and US territories the most practical choice, though building or sourcing a Canadian set remains a strong next step.
+* **Filtering to Top/Default Designs per Class:** Another major takeaway was curating the dataset down to the most common or standard plate designs per state rather than keeping every variant. Right now, many specialty and vanity plates across states share nearly identical backgrounds, colors, or layouts, which introduces avoidable visual ambiguity. Restricting each class to its top 2–3 most common or default designs should substantially reduce confusion and boost classification accuracy.
 
 
