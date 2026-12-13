@@ -111,8 +111,6 @@ flowchart TD
 ```
 
 
-## ▶️ Running Instructions
-- **Denis Rotaru**: End-to-end Python pipeline development, data cleaning, feature engineering, and model training architecture.
 
 ## 📝 Summary of Results and Reflection
 
