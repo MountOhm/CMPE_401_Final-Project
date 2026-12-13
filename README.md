@@ -1,4 +1,4 @@
-# CMPE_401_Final-Project
+# CMPE_401_Final-Project - License Plate Origin Detection 
 
 ## 📊 Dataset & Reproduction Guide
 
