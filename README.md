@@ -18,7 +18,7 @@ This project uses Gerry (`gpiosenka`)'s **US License Plates - Image Classificati
 
 ## Background & Inspiration
 
-I have always been fascinated by the sheer variety of license plate designs and how dramatically they change from one state or region to the next. Unlike standardized road signs, license plates act like miniature canvases—packing distinctive color gradients, typography, graphic emblems, and layout bands into a small rectangle.
+I have always been fascinated by the sheer variety of license plate designs and how dramatically they change from one state or region to the next. Unlike standardized road signs, license plates act like miniature canvases packing distinctive color gradients, typography, graphic emblems, and layout bands into a small rectangle.
 
 That fascination really clicked while playing **GeoGuessr**, which is a geography game that drops you into a random **Google Street View** location and challenges you to figure out where you are in the world using whatever visual clues you can spot around you. One of the most useful clues on the road is the license plates on nearby cars. The catch is that Google Street View automatically blurs out license plates for privacy, leaving behind only a smudged, low-detail patch of color. Yet if you know regional plate designs well enough, even a 2-to-4-color blur and its general layout (like a dark top banner over a warm sunset gradient, or a distinct horizontal stripe) is often enough to narrow down where that plate comes from.
 
@@ -128,7 +128,7 @@ flowchart TD
 
 
 ### Clean Baseline CNN Evolution
-Early unregularized baseline models quickly memorized plate text and background noise rather than learning reusable state design features, creating a large generalization gap. Adding Dropout, Batch Normalization, and weight decay steadily closed that gap, while switching from a purely stacked architecture to parallel feature extraction in **Model 1.3**—combining fine `3x3` edge filters with broader `5x5` color and layout filters—lifted test accuracy to **78.21%** while keeping the network lightweight.
+Early unregularized baseline models quickly memorized plate text and background noise rather than learning reusable state design features, creating a large generalization gap. Adding Dropout, Batch Normalization, and weight decay steadily closed that gap, while switching from a purely stacked architecture to parallel feature extraction in **Model 1.3**, combining fine `3x3` edge filters with broader `5x5` color and layout filters, lifted test accuracy to **78.21%** while keeping the network lightweight.
 
 ### Handling Environmental Noise & Gaussian Blur
 Calibrating synthetic degradation was critical: excessive blur wiped out usable signal, whereas moderate Gaussian blur forced the network to stop relying on individual characters and focus on macro visual cues like background color gradients and layout geometry. Under these blurred conditions, **Model 2.2** learned to classify plates from those broader spatial patterns rather than readable text, reaching **49.64%** test accuracy across 56 classes.
