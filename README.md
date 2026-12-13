@@ -131,6 +131,19 @@ flowchart TD
 | | **Model 3.2** | High-Penalty REINFORCE | Heavy Gaussian Blur | **1.95%** | ❌ Convergence Failure |
 | | **Model 3.3** | Clean Baseline PG Agent | Noise-Free Plates | **1.46%** | ❌ Representation Failure |
 
+
+### Clean Baseline CNN Evolution
+Early unregularized baseline models quickly memorized plate text and background noise rather than learning reusable state design features, creating a large generalization gap. Adding Dropout, Batch Normalization, and weight decay steadily closed that gap, while switching from a purely stacked architecture to parallel feature extraction in **Model 1.3**—combining fine `3x3` edge filters with broader `5x5` color and layout filters—lifted test accuracy to **78.21%** while keeping the network lightweight.
+
+### Handling Environmental Noise & Gaussian Blur
+Calibrating synthetic degradation was critical: excessive blur wiped out usable signal, whereas moderate Gaussian blur forced the network to stop relying on individual characters and focus on macro visual cues like background color gradients and layout geometry. Under these blurred conditions, **Model 2.2** learned to classify plates from those broader spatial patterns rather than readable text, reaching **49.64%** test accuracy across 56 classes.
+
+### Why Lightweight Custom CNNs Beat Pre-Trained Backbones Here
+Transfer learning with **ResNet50 (~18.21%)** and **EfficientNetB0 (~1.79%)** underperformed significantly on blurred plates. Their deep downsampling stages and ImageNet-oriented feature hierarchies created information bottlenecks that washed out subtle low-resolution color and layout differences, whereas a compact custom CNN trained from scratch adapted directly to the domain's visual structure.
+
+### Reinforcement Learning Contextual Bandit Takeaways
+Framing 56-class image classification as a REINFORCE contextual bandit highlighted how difficult sparse scalar rewards make representation learning from scratch. Without dense per-class gradient feedback, random exploration struggled across a 56-action space—reinforcing that standard supervised cross-entropy loss is far better suited for spatial pattern classification than policy-gradient bandit rewards.
+
 ## 📝 Future Improvements and Suggestions (Input from Roundtable Sessions)
 
 * **Expanding to Canadian License Plates:** A common suggestion from peers was adding Canadian provincial and territorial plates. While assembling a Canadian dataset would likely be smaller in scope than covering all of the United States, there was no ready-to-use dataset available—and Canadian provinces still feature plenty of distinct plate designs. For this project, prioritizing timeline constraints, image quality, and sample volume made a pre-built dataset covering all 50 US states, Washington, D.C., and US territories the most practical choice, though building or sourcing a Canadian set remains a strong next step.
