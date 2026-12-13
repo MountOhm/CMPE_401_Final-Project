@@ -1,5 +1,21 @@
 # CMPE_401_Final-Project
 
+## 📊 Dataset & Reproduction Guide
+
+### Dataset Overview
+This project uses Gerry (`gpiosenka`)'s **US License Plates - Image Classification** dataset from Kaggle, specifically the deduplicated `new plates` release covering **56 classes** across all 50 US states, Washington, D.C., and 5 US territories (Puerto Rico, Guam, US Virgin Islands, American Samoa, and CNMI; Wake Island is excluded). Key characteristics of the dataset include:
+
+- **Image Format & Framing:** Original `.jpg` images sized at `128 x 224 x 3` (no synthetic augmentation in the source set), cropped so the license plate fills at least ~90% of the frame.
+- **Directory Structure:** Organized into split folders (`train`, `valid`/validation, and `test`) with class subfolders inside each split, plus a CSV file for custom split generation.
+- **Project Preprocessing & Streams:** In `PlateDetection_401.ipynb`, the pipeline loads the dataset into generator/split workflows for clean plate classification (Stream A), applies heavy Gaussian blur (e.g., kernels 7, 11, 15) for robustness testing (Stream B), and evaluates reinforcement learning contextual bandits (Stream C).
+
+### How to Reproduce
+1. **Download the Dataset:** Download the dataset archive (`plates.zip`) from [Kaggle — US License Plates Image Classification](https://www.kaggle.com/datasets/gpiosenka/us-license-plates-image-classification/data).
+2. **Upload to Google Drive:** Place `plates.zip` in your Google Drive at:
+   ```text
+   MyDrive/CMPE_401 Final Project/plates.zip
+3. **Download Colab Notebook:** Download the file named "PlateDetection_401.ipynb" and run all steps as needed to reproduce models and upload test images to see the model in action. 
+
 ## Background & Inspiration
 
 I have always been fascinated by the sheer variety of license plate designs and how dramatically they change from one state or region to the next. Unlike standardized road signs, license plates act like miniature canvases—packing distinctive color gradients, typography, graphic emblems, and layout bands into a small rectangle.
