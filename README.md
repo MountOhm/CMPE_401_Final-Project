@@ -144,7 +144,7 @@ It is somewhat expected that general-purpose pre-trained models struggle here: t
 <img width="1604" height="763" alt="image" src="https://github.com/user-attachments/assets/ad0a5231-c2b6-4e81-954d-6348cbe107f3" />
 
 ### Reinforcement Learning Contextual Bandit Takeaways
-Framing 56-class image classification as a REINFORCE contextual bandit highlighted how difficult sparse scalar rewards make representation learning from scratch. Without dense per-class gradient feedback, random exploration struggled across a 56-action space—reinforcing that standard supervised cross-entropy loss is far better suited for spatial pattern classification than policy-gradient bandit rewards.
+We also tried REINFORCE contextual bandits with a high reward for right guesses and a heavy penalty for wrong ones, and overall performance just wasn't great. Across 56 classes, random guessing is already around $1/56 \approx 1.79\%$ (and our bandit test hit right around **1.75%**), showing that sparse rewards across that many classes hit a tough wall compared to standard supervised training.
 
 ## 📝 Future Improvements and Suggestions (Input from Roundtable Sessions)
 
