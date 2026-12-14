@@ -30,6 +30,7 @@ That exact "human pattern-recognition under heavy blur" problem inspired this pr
 ## Project Video Link
 
 https://youtu.be/EQ8mlhmtz8Y
+!Please note: the QR code has been deactivated!
 
 ## 🎯 Project Goals & Scope
 
