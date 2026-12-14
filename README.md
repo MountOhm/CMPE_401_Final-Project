@@ -31,6 +31,7 @@ That exact "human pattern-recognition under heavy blur" problem inspired this pr
 
 https://youtu.be/EQ8mlhmtz8Y
 !Please note: the QR code has been deactivated!
+Video drawings were rendered using AI as well as having a proffesional AI Narrator. All content, ideas and script were designed by myself.
 
 ## 🎯 Project Goals & Scope
 
