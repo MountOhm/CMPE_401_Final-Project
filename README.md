@@ -25,7 +25,7 @@ That fascination really clicked while playing **GeoGuessr**, which is a geograph
 <img width="1376" height="768" alt="image" src="https://github.com/user-attachments/assets/6aff8b86-ec02-4aca-bea0-5c965a6d6aa6" />
 
 
-That exact "human pattern-recognition under heavy blur" problem inspired this project: can a computer vision model learn to recognize a plate's origin the same way—by picking up on macro color palettes, regional layouts, and design structures even when text details are completely wiped out?
+That exact "human pattern-recognition under heavy blur" problem inspired this project: can a computer vision model learn to recognize a plate's origin the same way, by picking up on macro color palettes, regional layouts, and design structures even when text details are completely wiped out?
 
 ## Project Video Link
 
